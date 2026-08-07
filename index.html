@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>PDA 入库核准 - 替换商品入库 Demo</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <aside class="demo-note">
+    <b>2.2 PDA 入库核准 Demo</b>
+    <span>推荐演示路径</span>
+    <ol><li>更多功能</li><li>替换商品入库</li><li>选择带橙框商品</li><li>选择替换品并确认</li><li>查看替换日志</li></ol>
+    <small>所有数据仅用于产品演示</small>
+  </aside>
+
+  <main class="device" aria-label="PDA 设备预览">
+    <div class="statusbar"><span>9:41</span><span>▮▮▮　⌁　▰</span></div>
+    <header class="app-header"><button>‹</button><strong>药师帮｜CG260801102</strong><button id="moreBtn" class="more">更多功能</button></header>
+    <div id="moreMenu" class="more-menu hidden"><button>＋　新增批次入库</button><button>▣　采购售后提报 <i>16</i></button><button id="startReplace">⇄　替换商品入库</button><button id="logBtn">≡　替换日志 <b id="logCount">0</b></button></div>
+
+    <section class="summary"><div><b>品类数 <em id="categoryCount">3</em></b><b>数量 <em>19</em></b></div><button>＋ 新增批次入库</button></section>
+    <section class="scan-hint"><span class="scan-icon">⌗</span><span>扫码商品或点击商品卡片录入核准信息</span></section>
+    <nav class="tabs"><button class="active">全部3</button><button>需替换1</button><button>无批号0</button><button>未录入0</button></nav>
+
+    <section id="productList" class="product-list">
+      <article class="product-card" data-id="line-1" data-has="yes">
+        <div class="product-main"><input type="checkbox"><div class="drug-img blue"><span>艾时达</span><small>咽炎片</small></div><div class="product-copy"><h3>艾时达 盐酸达泊西汀片 30mg*3片</h3><p>编码：802003198</p><p>6902507908251｜广州朗圣药业有限公司</p></div></div>
+        <div class="batch">批号 260501　效期 2028-05 <b>准入库：5</b></div>
+        <div class="entry"><span>⌗　请录入本中包装</span><button>录入本中包装</button></div>
+        <div class="card-actions"><label><input type="checkbox"> 标记需渠道</label><button>入库清单核对 ›</button></div>
+      </article>
+      <article class="product-card" data-id="line-2" data-has="no">
+        <div class="product-main"><input type="checkbox"><div class="drug-img amber"><span>感冒灵</span><small>颗粒</small></div><div class="product-copy"><h3>999 感冒灵颗粒 9g*10袋</h3><p>编码：80000001</p><p>6901294900012｜华润三九医药股份有限公司</p></div></div>
+        <div class="batch">批号 2506107　效期 2027-10 <b>准入库：8</b></div>
+        <div class="entry"><span class="done">✓　已录入本中包装</span><button>修改</button></div>
+        <div class="card-actions"><label><input type="checkbox"> 标记需渠道</label><button>入库清单核对 ›</button></div>
+      </article>
+      <article class="product-card" data-id="line-3" data-has="yes">
+        <div class="product-main"><input type="checkbox"><div class="drug-img green"><span>蒙脱石</span><small>散剂</small></div><div class="product-copy"><h3>思密达 蒙脱石散 3g*10袋</h3><p>编码：80010652</p><p>3518899912317｜博福-益普生（天津）</p></div></div>
+        <div class="batch">批号 260105　效期 2028-01 <b>准入库：6</b></div>
+        <div class="entry"><span class="done">✓　已录入本中包装</span><button>修改</button></div>
+        <div class="card-actions"><label><input type="checkbox"> 标记需渠道</label><button>入库清单核对 ›</button></div>
+      </article>
+    </section>
+
+    <div id="guideLayer" class="guide-layer hidden"><div class="guide-tip">点击商品卡片，选择要替换的商品</div><div id="guideTargets"></div><button id="exitGuide" class="exit-guide">退出替换引导</button></div>
+    <footer class="bottom-bar"><label><input type="checkbox"> 全选</label><button class="outline">批量异常</button><button class="submit">提交入库</button></footer>
+
+    <div id="replaceMask" class="mobile-mask hidden">
+      <section class="sheet replace-sheet"><header><b>异常提报</b><button class="close-sheet">×</button></header><div class="sheet-scroll"><h4>当前商品：</h4><div id="currentProduct" class="mini-product"></div><h4>可替换商品：<small>请选择 1 个商品</small></h4><div id="candidateList"></div></div><footer><button id="confirmReplace" disabled>确定替换</button></footer></section>
+    </div>
+
+    <div id="noResultMask" class="mobile-mask hidden"><section class="alert"><header><b>未发现可替换商品</b><button class="close-no-result">×</button></header><p>未发现可替换商品，请提报工单或商品不一致需要替换。</p><button class="close-no-result">我知道了</button></section></div>
+    <div id="logMask" class="mobile-mask hidden"><section class="sheet log-sheet"><header><b>替换日志</b><button class="close-log">×</button></header><div id="logEmpty" class="log-empty">暂无替换记录</div><div id="logList"></div></section></div>
+    <div id="toast" class="toast hidden">✓ 替换成功，已生成日志</div>
+    <div class="home-indicator"></div>
+  </main>
+  <script src="app.js"></script>
+</body>
+</html>
