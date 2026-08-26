@@ -1,33 +1,41 @@
 # Verification
 
-- 最后验收时间：2026-08-24 16:55（Asia/Shanghai）
-- 飞书 revision：`1439`
+- 最后验收时间：2026-08-25 19:14（Asia/Shanghai）
+- 飞书 revision：`1831`
 - 浏览器：本机 Google Chrome，由 Playwright 真实驱动
 - 自动化入口：`tests/e2e.cjs`
-- 结果：13 组断言全部通过，控制台 `0 error / 0 warning / 0 pageerror`
+- 结果：14 组回归全部通过；控制台 `0 error / 0 warning / 0 pageerror`
 
-| 用例 ID | 初始 fixture | 操作步骤 | 状态 / 页面断言 | 证据 | 结果 |
-| --- | --- | --- | --- | --- | --- |
-| A11Y-01 | 默认待上架列表 | 键盘 Tab | 焦点进入语义化按钮，存在 `focus-visible` | 自动化日志 | 通过 |
-| REP-ERR | 目标商品 + 过期替换候选 | 异常 → 货位 → 选过期候选 → 二次确认 | 状态 / `drugid` 守卫拦截；0 张单据；加载锁解除 | 自动化日志 | 通过 |
-| REP-OK | 目标商品 + 有效候选 | 点击候选文字与卡片空白 → 确认 | 生成采退 / 采购 / 入库 3 张 Mock 单据；商品、分类、货位、刷新时间同源更新 | `screenshots/replacement-result-390x844.png` | 通过 |
-| STATIC-REG | 默认 fixture | 完成替换后调用 reset | 初始与 reset 截图逐字节一致 | `default-390x844.png` / `default-reset-390x844.png` | 通过 |
-| BATCH-SINGLE | 1 批，剩余 4 | 修改批号 → 确定 | 不展示数量、不进入追溯码；直接补单 | 自动化日志 | 通过 |
-| BATCH-ERR | 2 批，数量 2+3 | 混批确定 | 原文数量合计错误；留在编辑页且批号不丢失 | 自动化日志 | 通过 |
-| UI-CORRECTION | 用户标注截图 | 检查默认页与当前商品资料 | 顶部汇总、底部提交条 DOM 均为 0；当前商品资料显示处方分类 | `default-390x844.png` / `current-product-390x844.png` | 通过 |
-| TRACE-DUP | 混批 2+2 | 同批次手工录入重复码 | 重复码退回 19 位并提示；跨批次不误判 | 自动化日志 | 通过 |
-| BATCH-OK | 混批 2+2 | 批次 1 大中包装码填 2 条；逐行清空与手工补录 → 确定 | 4 个输入框旁均为“清空”；每个批次卡片各 1 个大中包装码入口；只写当前批次；2 批结果与 3 张单据同源闭环 | `trace-codes-390x844.png` / `batch-result-390x844.png` | 通过 |
-| TICKET-OK | 默认 fixture | 其他异常 → 标签、描述、Mock 照片 → 提交 | 返回工单号并关联采购单与上架任务 | 自动化日志 | 通过 |
-| VIEW-1440 | 默认 fixture | 1440×900 打开 | body 与设备内容无横向溢出 | `default-1440x900.png` | 通过（非设计保真） |
-| VIEW-1280 | 默认 fixture | 1280×800 打开 | body 与设备内容无横向溢出 | `default-1280x800.png` | 通过（非设计保真） |
-| VIEW-390 | 默认 fixture | 390×844 打开 | body / device 均 390px，无横向溢出，滚动边界正常 | `default-final-390x844.png` | 通过 |
-| CONSOLE | 全流程 | 监听 console / pageerror | 0 error、0 warning、0 pageerror | 自动化日志 | 通过 |
+| 用例 | 关键断言 | 结果 |
+| --- | --- | --- |
+| TASK-MAP | 3 张任务卡分别打开阿莫西林、布洛芬等各自商品资料 | 通过 |
+| STORAGE | 无候选直接修正分类；仅一层加载；内部 base、货位和搜索刷新 | 通过 |
+| REPLACEMENT | 无 drugid 置灰；前后完整资料；内部采退、仓店对冲、采购、一键入库、拆零检查、新任务 | 通过 |
+| BATCH-SINGLE | 单批不展示数量、不进入追溯码；单一加载后刷新 | 通过 |
+| BATCH-GUARDS | 新增卡片全空；无删除；数量合规和批号校重使用需求原文 | 通过 |
+| TRACE | 红蓝状态、全局最小未完成行、清空、手工重复、硬件扫码模拟、每批包装码 | 通过 |
+| BATCH-FINAL | 当前商品失效时使用需求原文拦截；恢复后单一加载并刷新 | 通过 |
+| PACKAGE-DUP | 大中包装拆包结果与同批次已录码重复时使用原文拦截 | 通过 |
+| TICKET | 空表单可按需求原型提交；无额外 toast、工单号或结果页 | 通过 |
+| STATIC-REG | `reset` 前后默认截图 SHA-256 一致 | 通过 |
+| 1440×900 | 无横向溢出，仅桌面承载韧性 | 通过 |
+| 1280×800 | 无横向溢出，仅桌面承载韧性 | 通过 |
+| 390×844 | 参考视口无横向溢出 | 通过 |
+| CONSOLE | 0 error / 0 warning / 0 pageerror | 通过 |
 
-复跑命令：
+截图：
+
+- `screenshots/default-390x844.png`
+- `screenshots/replacement-refreshed-390x844.png`
+- `screenshots/trace-codes-390x844.png`
+- `screenshots/default-1440x900.png`
+- `screenshots/default-1280x800.png`
+- `screenshots/default-final-390x844.png`
+
+复跑：
 
 ```bash
-python3 -m http.server 4173 --directory demo/shelf-exception-p1
-NODE_PATH="/Users/lfq/.cache/codex-runtimes/codex-primary-runtime/dependencies/node/node_modules" node demo/shelf-exception-p1/tests/e2e.cjs
+python3 -m http.server 4174 --directory demo/shelf-exception-p1
+NODE_PATH="/Users/lfq/.cache/codex-runtimes/codex-primary-runtime/dependencies/node/node_modules" \
+  DEMO_URL="http://localhost:4174/" node demo/shelf-exception-p1/tests/e2e.cjs
 ```
-
-桌面视口仅验证居中承载与布局韧性；飞书设计源只给出 PDA 参考，因此不把桌面截图声明为设计适配。
