@@ -79,6 +79,8 @@ async function checkViewport(page, width, height, name) {
     assert(await noDrug.isDisabled(), "无 drugid 候选未置灰禁用");
     assert((await noDrug.innerText()).includes("商品无drugid不可选择入库，请联系管理员处理"), "无 drugid 提示不精确");
     const validCandidate = page.locator('[data-candidate-id="candidate-valid"]');
+    assert.strictEqual(await page.locator('.candidate .radio, .candidate input[type="checkbox"], .candidate input[type="radio"]').count(), 0, "候选卡仍显示勾选控件");
+    assert.strictEqual(await validCandidate.evaluate((element) => element.tagName), "BUTTON", "候选商品未使用整卡点击目标");
     assert((await validCandidate.innerText()).includes("条码：6901070392017"), "替换品未展示条码");
     await page.selectOption("#storage-category", "冷藏");
     await page.locator('[data-action="confirm-storage"]').click();

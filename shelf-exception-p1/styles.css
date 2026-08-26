@@ -135,9 +135,7 @@ textarea.control { min-height: 92px; resize: vertical; line-height: 1.5; }
 
 .candidate-list { display: grid; gap: 9px; }
 .candidate {
-  display: grid;
-  grid-template-columns: 22px 1fr;
-  gap: 10px;
+  display: block;
   width: 100%;
   padding: 12px;
   border: 1px solid var(--line);
@@ -145,10 +143,7 @@ textarea.control { min-height: 92px; resize: vertical; line-height: 1.5; }
   background: #fff;
   text-align: left;
 }
-.candidate.selected { border-color: var(--orange); background: #fff8f3; box-shadow: 0 0 0 2px rgba(255,122,34,.12); }
 .candidate.disabled { cursor: not-allowed; border-color: #e4e6e9; background: #f4f5f6; opacity: .72; }
-.radio { width: 20px; height: 20px; border: 2px solid #b5bbc3; border-radius: 50%; margin-top: 2px; }
-.selected .radio { border: 6px solid var(--orange); }
 .candidate strong { display: block; margin-bottom: 4px; font-size: 14px; }
 .candidate p { margin: 0; color: var(--muted); font-size: 12px; line-height: 1.5; }
 .candidate .risk { margin-top: 5px; color: #cf1322; }

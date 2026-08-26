@@ -200,7 +200,7 @@
     const disabled = !candidate.drugId;
     return `<button class="candidate ${disabled ? "disabled" : ""}" data-action="select-candidate"
       data-candidate-id="${candidate.id}" ${disabled ? 'disabled aria-disabled="true"' : ""}>
-      <span class="radio" aria-hidden="true"></span><span>
+      <span>
         <strong>【${esc(candidate.code)}】${esc(candidate.name)} ${esc(candidate.spec)}</strong>
         <p>准字：${esc(candidate.approvalNo)}<br>条码：${esc(candidate.barcode)}<br>
           厂家：${esc(candidate.manufacturer)}<br>处方分类：${esc(candidate.prescription)}</p>
