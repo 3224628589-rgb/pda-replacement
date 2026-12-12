@@ -16,8 +16,8 @@ const originalBatch = {
 };
 const rows = ["row-1", "row-2", "row-3", "row-4"].map((id, index) => ({
   ...originalBatch, id, groupId: index < 2 ? "g1" : "g2", productId: origin.id,
-  location: "R-0401-06-07", available: 10, occupied: 2,
-  batchIds: index === 3 ? ["batch-c", "batch-d"] : [index < 2 ? "batch-a" : "batch-b"],
+  location: ["R-0401-06-07","R-0401-06-08","R-0402-03-02","R-0402-03-03"][index], available: 10, occupied: 2,
+  batchIds: index === 3 ? ["batch-c", "batch-d"] : [["batch-a","batch-e","batch-b"][index]],
   allowedPrescription: "处方药"
 }));
 const state = {
@@ -27,7 +27,7 @@ const state = {
   selectedStorage: "", selectedStorageCondition: "", busy: false, message: "", error: "", replacementError: "",
   batchError: "", traceError: "", batches: [], traceCodes: {},
   manualScreen: false, packageModal: false, packageBatchId: null, packageCode: "", packageError: "",
-  ticketType: "", ticketDescription: "", ticketPhoto: null, ticketBack: "issues"
+  ticketType: "", ticketDescription: "", ticketPhotos: [], ticketBack: "issues"
 };
 const issueOptions = [
   ["product", "商品资料与实物不一致", "发现品牌、通用名、规格、准字、条码、处方分类错误"],
@@ -64,6 +64,7 @@ const allowedCorrection = () => {
 };
 
 function list() {
+  if(ticketUI.mode) return ticketsScreen();
   if (state.manualScreen) {
     return `<div class="device"><header class="pda-nav">
       <button class="nav-back" data-action="close-manual" aria-label="返回查货位"></button><h1>待上架</h1></header>
@@ -99,13 +100,15 @@ function list() {
   return `<div class="device">
     <div id="main-screen" ${state.modal ? "inert" : ""}>
       <div class="pda-status"><span>9:30</span><div class="indicators" aria-hidden="true"><i class="wifi"></i><i class="signal"></i><i class="battery"></i></div></div>
-      <header class="pda-nav"><button class="nav-back" data-action="reset-search" aria-label="返回查货位起始状态"></button><h1>查货位</h1></header>
+      <header class="pda-nav"><button class="nav-back" data-action="reset-search" aria-label="返回查货位起始状态"></button><h1>查货位</h1><a class="t-entry" href="#pda">工单协作</a></header>
       <form class="search" id="search-form"><i class="magnifier" aria-hidden="true"></i>
         <input id="query" aria-label="搜索商品、批号或货位" placeholder="搜索商品、批号或货位" value="${esc(state.query)}">
         <button class="search-clear" data-action="clear-search" type="button" aria-label="清空搜索">×</button>
       </form>
-      ${state.message ? `<div class="status-note${state.message.startsWith("无法") ? " manual-note" : ""}">
+      ${state.message ? `<div class="status-note${state.message==="工单提报成功" ? `<br><a class="btn btn-link" href="#pda/${state.tickets[0].id}">查看工单</a>　<a class="btn btn-link" href="#pc/${state.tickets[0].id}">PC 责任人视角</a>` : ""}
+        ${state.message.startsWith("无法") ? " manual-note" : ""}">
         <span role="status">${esc(state.message)}</span>
+        ${state.message==="工单提报成功" ? `<br><a class="btn btn-link" href="#pda/${state.tickets[0].id}">查看工单</a>　<a class="btn btn-link" href="#pc/${state.tickets[0].id}">PC 责任人视角</a>` : ""}
         ${state.message.startsWith("无法") ? '<br><button class="btn btn-link workflow-link" data-action="open-manual">查看待上架任务</button>' : ""}
       </div>` : ""}
       <div id="results">${cards || '<p class="empty">未找到货位明细</p>'}</div>
@@ -181,9 +184,9 @@ function ticketForm() {
     <option value="" disabled ${state.ticketType ? "" : "selected"}>请选择异常类型</option>
     ${["其他", "商品资料异常", "批次信息异常", "货区分类异常", "库存数量异常"].map(type =>
       `<option ${type === state.ticketType ? "selected" : ""}>${type}</option>`).join("")}</select></div>
-    <div class="field"><label for="ticket-description">异常描述</label><textarea class="control" id="ticket-description" data-action="ticket-description" placeholder="请简要讲明差异点">${esc(state.ticketDescription)}</textarea></div>
-    <div class="field"><label for="photo">拍照上传</label><input id="photo" type="file" accept="image/*" capture="environment" data-action="ticket-photo">
-    <p class="help" data-ticket-photo-name aria-live="polite" ${state.ticketPhoto ? "" : "hidden"}>${esc(state.ticketPhoto?.name)}</p></div>
+    <div class="field"><label for="ticket-description">异常描述</label><div class="t-hints">${ticketHints()}</div><textarea class="control" id="ticket-description" data-action="ticket-description" placeholder="请简要讲明差异点">${esc(state.ticketDescription)}</textarea></div>
+    <div class="field"><label for="photo">拍照上传（选填，最多 6 张）</label><input id="photo" type="file" accept="image/*" multiple data-action="ticket-photo">
+    <div class="t-files" data-ticket-photo-name aria-live="polite">${photoNames()}</div></div>
     ${errorText(state.error)}${buttons("ticket-back", "submit-ticket")}</div>`;
 }
 
@@ -339,6 +342,7 @@ function show(modal, view = "select") {
 }
 
 function close(message = "") {
+  if(state.modal==="ticket") clearDraftImages();
   const rowId = state.currentRowId;
   state.currentRowId = null;
   state.modal = null;
@@ -462,9 +466,9 @@ function confirmPackage() {
 
 function openTicket(back) {
   state.ticketBack = back;
-  state.ticketType = "";
+  state.ticketType = back==="replacement"?"商品资料异常":"";
   state.ticketDescription = "";
-  state.ticketPhoto = null;
+  clearDraftImages();
   show("ticket");
 }
 
@@ -560,7 +564,9 @@ const actions = {
       render("#ticket-description");
       return;
     }
-    state.tickets.push({ rowId: rowFor().id, type: state.ticketType, description: state.ticketDescription, photo: state.ticketPhoto?.name });
+    if (state.modal !== "ticket" || !rowFor()) return;
+    state.tickets.unshift(makeReport(rowFor(),state.ticketType,state.ticketDescription.trim(),state.ticketPhotos.map(p=>p.url)));
+    state.ticketPhotos=[];
     close("工单提报成功");
   }
 };
@@ -593,13 +599,18 @@ app.addEventListener("input", event => {
       target.classList.toggle("invalid", !!state.packageCode && state.packageCode.length < 20);
       break;
     }
-    case "ticket-type": state.ticketType = target.value; break;
+    case "ticket-type": state.ticketType = target.value; app.querySelector(".t-hints").innerHTML=ticketHints(); break;
     case "ticket-description": state.ticketDescription = target.value; break;
     case "ticket-photo": {
-      state.ticketPhoto = target.files[0] ?? null;
-      const photoName = app.querySelector("[data-ticket-photo-name]");
-      photoName.textContent = state.ticketPhoto?.name ?? "";
-      photoName.hidden = !state.ticketPhoto;
+      const files=[...target.files];
+      target.value="";
+      if (files.length+state.ticketPhotos.length>6 || files.some(f=>!f.type.startsWith("image/"))) {
+        state.error="请上传图片，最多 6 张";
+      } else {
+        state.error="";
+        state.ticketPhotos.push(...files.map(f=>({name:f.name,url:URL.createObjectURL(f)})));
+      }
+      render("#photo");
       break;
     }
   }
@@ -628,4 +639,5 @@ app.addEventListener("keydown", event => {
     first.focus();
   }
 });
-render();
+
+initReports();
