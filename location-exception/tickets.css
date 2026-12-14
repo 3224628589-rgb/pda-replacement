@@ -98,3 +98,36 @@
 .t-fields div{grid-template-columns:112px 1fr}
 .t-fields div:last-child:nth-child(3n+1){grid-column:1/-1}
 @media(min-width:581px) and (max-width:1280px){.t-fields div:last-child:nth-child(3n+1){grid-column:auto}.t-fields div:last-child:nth-child(2n+1){grid-column:1/-1}}
+.product-hero p{line-height:21px}.product-hero b{color:#141b29;font-weight:500}.product-hero .current-scope{margin-top:1px;color:#b65300}
+.candidate{padding:10px}.candidate.disabled{opacity:1;color:#8a929d}
+.trace-row{grid-template-columns:12px minmax(0,1fr) 33px;margin-bottom:5px;gap:5px}
+.trace-group{padding:9px;margin-bottom:10px}.trace-row:last-child{margin-bottom:0}
+.trace-title{justify-content:flex-start;gap:16px;margin-bottom:6px;font-size:13px;font-weight:600}
+.trace-title strong{font-size:13px}.trace-input{min-height:28px;height:30px;text-align:center;font-size:13px;padding:3px}
+.trace-input::placeholder{color:#182030}.clear-btn{font-size:11px;padding:0}
+.delete-batch,.desc-box button{color:#cf3028;background:none;border:0;padding:5px 8px;font-size:13px}
+.move{padding:18px;font-size:15px}.move label{display:block;margin:15px 0}.move input{display:block;margin-top:6px}.move .btn-primary{width:100%}
+.native-form{padding:5px 20px 18px}.native-form label,.native-form .field-label{font-size:14px;color:#71727f;font-weight:400}
+.native-form em,.tickets em{color:#e63f35;font-style:normal}.native-form .help{background:#fff4ed;padding:9px;border-radius:5px}
+.t-hints button{background:#eee;color:#71727f;border:0;border-radius:40px;padding:3px 14px;line-height:20px}.t-hints button[aria-pressed=true]{color:#f46b1a;background:#fff4ed}
+.desc-box{border:1px solid #ddd;border-radius:6px;overflow:hidden;margin-top:8px}
+.desc-box textarea{display:block;resize:none;border:0;padding:9px 10px;font-size:14px;height:64px;width:100%}
+.desc-box button{display:block;margin-left:auto;color:#2879ed}
+.t-files{display:grid;grid-template-columns:1fr 1fr;gap:8px}.native-form .photo-box,.t-files>span{height:106px;border-radius:6px;position:relative;overflow:hidden;background:#f6f6f7;display:grid;place-items:center;font-size:26px;cursor:pointer;margin:0}
+.photo-box span,.t-files .t-remove{position:absolute;bottom:0;background:#fff4ed;color:#d36b2f;font-size:12px;padding:4px;width:100%;justify-content:center}
+.t-files img{width:100%;height:106px;object-fit:cover}
+.origin-line+.origin-line{margin-top:12px}
+.t-pda{--accent:#fc7426}.t-pda header a{font-size:30px}.tickets header .manual-end{padding:0;text-align:right;border:none;font-size:14px;color:var(--accent)}
+.t-card{display:flex;align-items:center;gap:10px;margin:12px;padding:16px}
+.t-card div{margin:0;background:transparent;padding:0;flex:1}.t-card .thumb{flex:0 0 90px;height:90px;overflow:hidden;border-radius:6px}.thumb img{width:100%;height:100%;object-fit:cover}
+.ticket-id{background:linear-gradient(90deg,#e8f3ff,transparent);font-size:12px;padding:3px 8px;color:#4c7194}
+.t-card p{color:#71727f;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;font-size:14px}
+.t-card small{font-size:11px}.t-pda .t-stack{padding:12px}.t-pda .t-stack section{border:0;border-radius:9px;margin:0 0 10px;padding:16px}.t-pda .t-event:before{left:16px;top:21px}.t-pda .t-event b{margin-left:20px}
+.t-pda .native-info p{font-size:14px;color:#51515c}.t-pda .t-find input{min-width:0}.t-pda .t-find button{border:none}
+#append input{max-width:100%}#append .t-primary{width:100%}#op{width:min(360px,90vw);border:0;border-radius:10px;color:inherit}#op::backdrop{background:#0006}
+.t-pc .t-layout .btn{min-height:32px;font-size:14px;padding:4px 16px}.t-pc .t-layout .btn:first-of-type{background:#1677ff;color:white;border-color:#1677ff}.t-pc .t-event{padding:0 0 14px 16px}
+
+.clear-btn{height:29px;width:33px;border:0;background:none;font-weight:400}.sheet-body .btn-primary{background:#ff6700;border:0}.sheet-body .btn:disabled{background:#dedede}
+.help.warning{margin-bottom:9px}.desc-box textarea:focus-visible{outline:0}.desc-box:focus-within{border-color:#66a6fa}
+#append .error:empty{display:none}.more-photo{display:grid;place-items:center;background:#f5f6f8;font-size:14px;color:#71727f;width:108px;height:86px;border-radius:6px;cursor:pointer}
+.t-pda header a{line-height:1}.t-card .thumb .t-box{font-size:6px}
